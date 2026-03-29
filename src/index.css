@@ -1,0 +1,86 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-primary: #00003c;
+  --color-secondary: #50606f;
+  --color-surface: #ffffff;
+  --color-neutral-light: #f5f5f5;
+  --color-border-tech: #00003c;
+  
+  --radius-none: 0px;
+  
+  --animate-marquee: marquee 25s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+@layer base {
+  html {
+    font-size: clamp(13px, 1.1vw, 16px);
+  }
+
+  body {
+    @apply font-sans bg-surface text-primary antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-black uppercase tracking-tighter leading-[0.9];
+  }
+}
+
+@layer components {
+  .tech-line {
+    @apply border border-primary;
+  }
+  
+  .tech-line-b {
+    @apply border-b border-primary;
+  }
+  
+  .tech-line-r {
+    @apply border-r border-primary;
+  }
+  
+  .tech-line-l {
+    @apply border-l border-primary;
+  }
+  
+  .tech-line-t {
+    @apply border-t border-primary;
+  }
+
+  .btn-industrial {
+    @apply px-8 py-4 bg-primary text-white uppercase font-bold tracking-widest transition-all hover:bg-secondary active:scale-95 disabled:opacity-50;
+  }
+
+  .btn-outline {
+    @apply px-8 py-4 border-2 border-primary text-primary uppercase font-bold tracking-widest transition-all hover:bg-primary hover:text-white active:scale-95;
+  }
+}
+
+/* Custom scrollbar for industrial feel */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f5f5f5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #00003c;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #50606f;
+}

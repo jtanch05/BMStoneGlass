@@ -1,0 +1,8 @@
+# robots.txt for BM Stone & Glass
+# Allow all search engines to crawl everything
+
+User-agent: *
+Allow: /
+
+# Sitemap location (update domain when live)
+Sitemap: https://www.bmstoneglass.com.my/sitemap.xml
